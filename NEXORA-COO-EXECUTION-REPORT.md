@@ -28,7 +28,9 @@ The site is **not** a live automation platform, transactional store or proven cl
 ## Verified facts
 - GitHub repository is public, default branch `main`, not archived.
 - Render static site is configured for automatic deploy on commits and is not suspended.
-- Latest deployment for commit `6ddafaf03b8e0f25ff75b3cc199b28d45aade524` is `live`.
+- Render's current service configuration confirms GitHub repository `oexpert731-a11y/nexora-company-website`, branch `main`, Auto Deploy on commit, and service not suspended.
+- Latest deployment verified on 2026-12-13: commit `2506746bb4966269b6aafc40990c38fb20a4a0fb` (`Record resolved scope consistency issue in audit report`) is `live` as deployment `dep-dcfah27epiic73dikmrg`.
+- Successful deployment of the latest GitHub commit confirms Render can currently access the connected repository; no repository-access setting change is required for this deployment.
 - Store page labels products as research-only and says no checkout/payment is connected.
 - Tools page labels the enquiry builder and product assistant as local-only prototypes; planned tools are clearly marked.
 - Proposal states US$149, first two paid pilots, 50/50 payment, one consolidated revision, 5–7 business-day target, scope exclusions and payment-route condition.
@@ -46,7 +48,7 @@ The site is **not** a live automation platform, transactional store or proven cl
 ## Next quality gates before outreach
 1. Resolve the payment-receiving route for Bangladesh and verify fees/settlement without creating or changing accounts.
 2. Align the deliverable checklist across proposal, client preview, one-pager and website.
-3. Run browser-based desktop/mobile/keyboard tests when an actual browser session is available.
+3. Run browser-based desktop/mobile/keyboard tests when an actual browser session is available. This session could verify Render deployment metadata but could not access the live site through a browser, so visual and interaction QA remains open.
 4. Keep all outreach and proposal sending behind Founder approval.
 
 ## Operating boundary
