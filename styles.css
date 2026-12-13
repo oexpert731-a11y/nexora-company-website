@@ -218,3 +218,47 @@ body{font-size:16px}
 .store-toolbar input:focus-visible{
   outline-color:#8b431f;
 }
+
+
+/* V1.16 — low-vision readability pass.
+   Keep supporting labels readable without changing the visual system. */
+.announcement{font-size:13px}
+.navlinks{font-size:14px}
+.btn{font-size:14px}
+.eyebrow{font-size:12px}
+.hero-note{font-size:13px}
+.panel-top,.panel-bottom{font-size:12px}
+.orbit-tag{font-size:12px}
+.card a{font-size:13px}
+.feature-art small{font-size:12px}
+.breadcrumbs{font-size:12px}
+.add{font-size:13px}
+.tool-row p{font-size:14px}
+.status{font-size:12px}
+.field label{font-size:14px}
+.notice{font-size:14px}
+.footer p,.footer a{font-size:14px}
+.footer h4{font-size:14px}
+.copyright{font-size:12px}
+.cart-count{font-size:12px}
+.concept-tag{font-size:12px}
+.text-action{font-size:14px}
+.research-status,.candidate-tag,.priority-tag,.local-badge{font-size:12px}
+.research-card p{font-size:14px}
+.research-metrics small{font-size:12px}
+.research-metrics strong{font-size:14px}
+.research-source{font-size:13px!important}
+.risk-note{font-size:13px}
+.research-links a{font-size:13px}
+.offer-meta span{font-size:12px}
+.deliverable-list li{font-size:14px}
+.flow-step span{font-size:13px}
+.template-card p{font-size:14px}
+.table-wrap table{font-size:14px}
+.small-muted{font-size:13px}
+.cart-line small{font-size:12px}
+.remove-item{font-size:13px}
+@media(max-width:600px){
+  .orbit-tag{font-size:12px;padding:8px 10px}
+  .panel-top,.panel-bottom{font-size:12px}
+}
