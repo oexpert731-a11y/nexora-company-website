@@ -1,0 +1,48 @@
+NEXORA — LEAD RESPONSE MESSAGE STARTER TEMPLATES
+SAMPLE COPY ONLY — adapt to the business, local rules, customer consent and actual availability.
+
+1) INITIAL ACKNOWLEDGEMENT (send only where the person has asked to be contacted)
+Subject: We received your enquiry
+
+Hi [First name],
+
+Thanks for contacting [Business]. We have received your enquiry about [service requested]. A member of our team will review it and get back to you through [chosen channel] during [accurate response window].
+
+If you need to add anything, reply to this message.
+
+[Business name]
+
+2) HUMAN FOLLOW-UP (send after a team member has reviewed the request)
+Subject: Following up on your [service] enquiry
+
+Hi [First name],
+
+I’m following up about your request for [service]. Would [option A] or [option B] suit you better? If neither works, tell us what timing you prefer.
+
+[Team member / Business]
+
+3) CANNOT CONFIRM YET
+Subject: A quick update on your enquiry
+
+Hi [First name],
+
+We are checking [specific detail] before confirming. We do not want to give you inaccurate information. We will update you by [realistic date/time, only if approved].
+
+Thank you for your patience,
+[Business]
+
+4) CLOSE THE LOOP (only when appropriate; avoid pressure)
+Subject: Should we keep your enquiry open?
+
+Hi [First name],
+
+Just checking whether you would still like help with [service]. If your plans have changed, no problem — let us know and we will close the request.
+
+[Business]
+
+SAFE USE NOTES
+- Do not send marketing messages without the required permission.
+- Do not invent response-time promises, availability, prices or outcomes.
+- A human must review unusual, sensitive, urgent or ambiguous requests.
+- Include a clear opt-out where applicable under the relevant law and channel rules.
+- These examples are not legal advice and are not connected to a live messaging system.

@@ -1,22 +1,46 @@
-# Client Discovery Worksheet
+# Client Discovery Worksheet — Lead Response Workflow Blueprint
 
-## Business and workflow
-- Business name and service area:
-- Enquiry channels:
-- Current intake and tracking process:
-- Roles responsible for first response and escalation:
-- Business hours and approved response expectations:
+> Complete together during a discovery call. Do not request passwords, payment data or real customer records.
 
-## Exceptions
-- Urgent or safety-related enquiries:
-- Complaints or legal concerns:
-- Missing details and duplicates:
-- Customer contact preferences:
+## Business context
+- Business name:
+- Industry / services:
+- Service area:
+- Public website:
+- Main business contact and role:
 
-## Approval and data
-- Named workflow owner:
-- Approved systems and access roles:
-- Retention and deletion policy:
-- Client approval for templates and routing:
+## Current enquiry process
+- Enquiry channels (choose up to two for this scope):
+- Where enquiries arrive:
+- Who checks them:
+- Current tracking tool:
+- Current statuses:
+- How an enquiry is marked complete:
 
-Use synthetic data during design. Do not share passwords or payment-card details.
+## Rules and ownership
+- Primary owner:
+- Backup owner:
+- Business hours / timezone:
+- Urgent enquiry definition:
+- Sensitive or restricted topics:
+- Duplicate handling rule:
+- Approved acknowledgement channel:
+- Who approves customer-facing messages?
+
+## Data minimisation
+- Minimum fields genuinely required:
+- Fields that must not be collected:
+- Where data may be stored:
+- Who may access it:
+- Retention and deletion owner/policy:
+
+## Success criteria
+- What operational confusion should this blueprint remove?
+- What should staff be able to do after handover?
+- Which synthetic scenarios must pass?
+
+## Explicit exclusions / unresolved decisions
+- Live integrations required? (If yes, separate scope)
+- Customer data needed? (Default: no)
+- Legal/privacy review needed?
+- Unresolved assumptions:

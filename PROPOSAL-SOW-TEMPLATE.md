@@ -1,28 +1,53 @@
 # Statement of Work — Lead Response Workflow Blueprint
 
-**Draft template only; not an offer or contract until completed and accepted.**
+**Document status:** Draft template. Not an offer or contract until completed and accepted by both parties.
 
 ## Parties
-Provider legal name: [complete]
-Client legal name: [complete]
-Effective date: [agree]
+- Provider legal name:
+- Client legal name:
+- Effective date:
+- Authorized representatives:
 
-## Scope
-Workflow map; up to two intake-channel maps; lead field dictionary; editable message templates; exception matrix; synthetic test cases; handover checklist.
+## Objective
+Document one enquiry-to-follow-up workflow for the client's agreed process.
+
+## Scope and deliverables
+- [ ] One workflow map
+- [ ] Up to two intake-channel maps
+- [ ] Lead field dictionary (CSV)
+- [ ] Three or four editable message templates
+- [ ] Exception and human-review matrix
+- [ ] Agreed synthetic test cases and QA report
+- [ ] Handover checklist and walkthrough
 
 ## Client responsibilities
-Provide accurate process information, name workflow owners and approvers, and confirm policies governing customer communication.
+Provide accurate process information, name workflow owners and approvers, review drafts, and confirm the policies and permissions that govern any future customer communication.
 
-## Schedule and fees
-Start, review and handover dates: [agree]
-Currency, fee, payment milestones and taxes: [agree]
+## Schedule
+Start date: [to agree]  
+Draft review date: [to agree]  
+Final handover date: [to agree]  
+Schedule becomes binding only after both parties confirm it.
+
+## Price and payment
+Currency and total fee: [to agree]  
+Payment milestones/method: [to agree]  
+Taxes, fees and invoicing: [to agree]
+
+## Revisions and acceptance
+Included revision rounds: [to agree]  
+Review period: [to agree]  
+Acceptance test: client can identify trigger, owner, status, next action, approval point, exception path and required fields; all agreed files open and are delivered.
 
 ## Exclusions
-No live integrations, sending messages, migration, legal certification, guaranteed outcomes or ongoing support unless separately agreed in writing.
+No live integrations, message sending, customer data migration, legal certification, guaranteed business outcomes or ongoing support unless added through a separately signed scope.
 
 ## Data and security
-Use synthetic data by default. Real customer data or account access requires separate written approval, lawful-purpose confirmation, minimum access and retention/deletion rules.
+Use synthetic data by default. Any real customer data, account access or integration requires a separate written scope, lawful-purpose confirmation, minimum access, security controls, retention/deletion rules and client approval.
+
+## Cancellation, confidentiality, liability and governing law
+[Complete accurately for the parties and jurisdiction; obtain appropriate legal review.]
 
 ## Approval
-Client representative/signature/date:
-Provider representative/signature/date:
+Client name / title / signature / date:  
+Provider legal name / representative / signature / date:
