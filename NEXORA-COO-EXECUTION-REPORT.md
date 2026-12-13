@@ -1,63 +1,53 @@
-# NEXORA — COO Execution Report
+# NEXORA — COO Execution & Critical Audit Report
 **Audit date:** 2026-12-13  
 **Repository:** https://github.com/oexpert731-a11y/nexora-company-website  
-**Branch reviewed:** main  
-**Audit type:** Repository/source inspection. This is not a rendered-browser or production end-to-end test.
+**Branch:** main  
+**Audit basis:** GitHub source inspection, document consistency review, Render service/deployment metadata. Live rendered-browser, screen-reader and transaction testing were not available.
 
 ## Executive status
-The public showcase is deployed, but it is not yet a complete client-acquisition or revenue system. The largest operational blocker is the absence of a verified, monitored contact/enquiry channel. The site itself explicitly states that it is not accepting enquiries.
+The public static showcase is deployed and the latest Render deployment is live. NEXORA has one defined documentation-only pilot offer at US$149 for the first two paid engagements. Pilot discussions are open by founder email; paid booking remains conditional on written agreement and a mutually usable cross-border payment method.
 
-## Verified source-level findings
+The site is **not** a live automation platform, transactional store or proven client-acquisition system. No paying client, revenue, conversion result or live integration is verified.
 
-### Passed / present in source
-- The Tools page loads `app.js`, `lead-response.js`, and `product-assistant.js` in that order.
-- Enquiry Response Draft Builder has labelled fields, a required message field, submit/reset handlers, a disabled-until-generated copy button, and a polite status message.
-- Draft generation is local and rule-based. Source contains no network request, AI API call, or storage operation for this tool.
-- Product Information Assistant has three hard-coded catalogue entries (cable tray, cabinet light, laptop stand), explicit responses for price/stock/shipping/warranty uncertainty, and a fallback that tells the user not to guess.
-- Tools page identifies the two assistants as local prototypes and the other tools as planned.
-- Store source identifies the three products as research candidates and states that checkout/payment are not connected.
-- Mobile navigation includes a button with `aria-controls` and `aria-expanded`, closes after link selection, and has Escape-key close logic.
-- CSS includes mobile breakpoints and a `prefers-reduced-motion` rule.
-- The Contact page clearly states that there is no verified monitored contact channel and that no enquiries are accepted.
+## Findings and actions
 
-### Business-critical blockers
-1. **P0 — No lead intake:** Contact page has no working contact form, verified business email, phone, or other monitored channel. Visitors cannot submit a service enquiry through the site.
-2. **P1 — No connected service delivery:** No live CRM, Make.com scenario, email/WhatsApp integration, or production automation is connected.
-3. **P1 — No transactional store:** Products are research candidates/sample concepts; no approved inventory, fulfilment, checkout, payment, returns or warranty workflow exists.
-4. **P1 — Offer-to-enquiry gap:** The repository contains a documented Lead Response Workflow Blueprint and pilot scope, but the site has no active enquiry path to convert a prospect into a discovery conversation.
-5. **P2 — Browser QA incomplete:** Actual desktop/mobile rendering, keyboard tab-order, screen-reader announcements, and cross-browser behaviour have not been verified in a live browser session.
+### Fixed in this audit
+1. **High — contradictory price status on Services page.** The page published US$149 while another paragraph said no approved price had been validated and the offer was not open for purchase. Updated both statements to align with the approved introductory fee, first-two-pilot limit, one revision, 5–7 business-day target and payment-method condition.
+2. **Medium — outdated enquiry SOP pricing rule.** The SOP said not to quote a price, conflicting with the approved public introductory fee. Updated it to state the published fee and require written confirmation for variations and client-specific terms.
 
-## Source files inspected
-- `tools.html`
-- `lead-response.js`
-- `product-assistant.js`
-- `app.js`
-- `store.html`
-- `contact.html`
-- `index.html`
-- `styles.css`
-- `SERVICE-ONE-PAGER.md`
-- `PILOT-UAT-AND-ACCEPTANCE.md`
+### Remaining issues / risks
+1. **High — international payment route unverified.** The proposal's 50/50 payment terms are conditional; no Bangladesh-based cross-border payment method, settlement path, fees or client usability has yet been verified. Do not accept a paid booking or promise a start date until this is resolved.
+2. **High — scope presentation is not perfectly aligned.** The proposal includes a 30-minute remote walkthrough; the client preview and service one-pager do not state it consistently. Make the same deliverable list appear in every sales document before sending a proposal.
+3. **High — founder email is a personal address.** The public contact page clearly labels it as the founder's email. It is not a dedicated business mailbox or proof of a legal company identity. The About page correctly says legal entity, registration, address and team details are unverified.
+4. **Medium — public contact is mailto only.** It opens the visitor's own email application; there is no web form, CRM, lead tracking or delivery confirmation. A visitor with no configured email app may not be able to use it conveniently.
+5. **Medium — no live delivery capability.** The service is workflow documentation only. No CRM, Make.com, email, WhatsApp or social messaging integration is connected. The browser tools are local rule-based prototypes, not AI agents and do not send/store information.
+6. **Medium — store is not commercial.** Three items are research candidates only. There is no approved supplier, sample inspection, landed-cost model, inventory, shipping, returns/warranty policy, checkout or payment.
+7. **Medium — browser QA remains incomplete.** Source-level checks do not establish actual visual rendering, responsive behaviour, keyboard-only usability, screen-reader announcements, cross-browser compatibility or WCAG conformance.
+8. **Low — editorial section is intentionally empty.** Insights page says no articles are published. This is transparent, but provides no organic-search content yet.
 
-## What this audit does NOT claim
-- No live browser interaction test was performed.
-- No screen-reader or keyboard-only user test was performed.
-- No live enquiry submission, CRM integration, payment, or customer transaction was tested.
-- Source inspection does not certify WCAG conformance.
-- No customer, revenue, or conversion result is claimed.
+## Verified facts
+- GitHub repository is public, default branch `main`, not archived.
+- Render static site is configured for automatic deploy on commits and is not suspended.
+- Latest deployment for commit `6ddafaf03b8e0f25ff75b3cc199b28d45aade524` is `live`.
+- Store page labels products as research-only and says no checkout/payment is connected.
+- Tools page labels the enquiry builder and product assistant as local-only prototypes; planned tools are clearly marked.
+- Proposal states US$149, first two paid pilots, 50/50 payment, one consolidated revision, 5–7 business-day target, scope exclusions and payment-route condition.
+- Worked example identifies Northstar Home Services as fictional and uses synthetic data.
+- About page does not claim verified legal registration, address, named team or support operation.
 
-## Recommended execution order
-1. Resolve the enquiry-channel decision and implement a safe, monitored contact route only after the business owner approves the actual destination and privacy wording.
-2. Turn the Lead Response Workflow Blueprint into the single clear first service offer, with a concise deliverables/sample/limitations/pricing-approval process.
-3. Test the local Tools prototypes with synthetic test cases and record actual pass/fail evidence.
-4. Complete rendered desktop/mobile, keyboard, and screen-reader QA when browser access is available.
-5. Keep the Store as research-only until product quality, supplier, landed cost, fulfilment, and payment are genuinely approved.
+## Not verified / not claimed
+- No live browser interaction or visual QA was completed in this audit.
+- No email delivery or inbound enquiry monitoring test was completed.
+- No payment provider eligibility, fees, withdrawal or client payment test was completed.
+- No supplier quality, product inventory or shipping route was verified.
+- No customer, paid pilot, revenue, conversion uplift or operational outcome is claimed.
+- Source inspection is not a WCAG accessibility certification.
 
-## Founder approvals required (not taken)
-- A verified public contact destination and permission to publish it.
-- Any external service/account connection or account change.
-- Any paid service, subscription, advertising, or supplier purchase.
-- Any client outreach, proposal submission, or commercial commitment.
+## Next quality gates before outreach
+1. Resolve the payment-receiving route for Bangladesh and verify fees/settlement without creating or changing accounts.
+2. Align the deliverable checklist across proposal, client preview, one-pager and website.
+3. Run browser-based desktop/mobile/keyboard tests when an actual browser session is available.
+4. Keep all outreach and proposal sending behind Founder approval.
 
-## COO next action
-Prepare the first-service conversion path and a concrete contact-channel implementation proposal without inventing contact details or publishing an unapproved destination. Continue source-level tests using synthetic data; do not label browser QA as complete until it has actually been run.
+## Operating boundary
+No money was spent, no account was changed, no client was contacted and no proposal was sent as part of this audit.
