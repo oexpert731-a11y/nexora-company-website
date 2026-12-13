@@ -11,5 +11,5 @@ lead_status,Current stage,New,Required,"Suggested: New, Assigned, Contacted, Wai
 assigned_owner,Person responsible,Team inbox,Required,A named owner prevents unassigned enquiries.
 next_action_due,Next agreed action date/time,2026-12-13 10:30,Optional,Set only when a follow-up is appropriate.
 last_contact_at,Most recent contact timestamp,2026-12-12 11:00,Optional,Keep an auditable activity history.
-outcome,Final result,Appointment requested,Optional,Use neutral factual notes.
-internal_notes,Operational context only,Asked for weekday availability,Optional,Never store passwords payment data or unnecessary sensitive details.
+outcome,Final result,Appointment requested,Optional,"Use neutral, factual notes."
+internal_notes,Operational context only,Asked for weekday availability,Optional,"Never store passwords, payment data or unnecessary sensitive details."
