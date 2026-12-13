@@ -266,3 +266,21 @@ body{font-size:16px}
 /* V1.17 — minimum readable size for remaining utility labels. */
 .menu-btn{font-size:20px}
 .product-facts dt{font-size:12px}
+
+
+/* V1.18 — readability, navigation and touch-target refinement */
+body{font-size:16px;line-height:1.7}
+p,li{line-height:1.7}
+.btn,.menu-btn,.add,.text-action{min-height:44px}
+.btn{font-size:14px}
+.navlinks{font-size:14px}
+.card p,.research-card p,.footer p,.footer a,.tool-row p,.small-muted,.notice,.status,.breadcrumbs,.table-wrap table{font-size:14px}
+.eyebrow{font-size:12px}
+.field input,.field textarea,.field select,.tool-search input,.store-toolbar input{font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffb17f;outline-offset:3px}
+@media(min-width:901px) and (max-width:1100px){
+  .navlinks{display:none}
+  .menu-btn{display:block}
+  .mobile-nav:not([hidden]){display:flex}
+}
+@media(min-width:1101px){.mobile-nav{display:none!important}}
