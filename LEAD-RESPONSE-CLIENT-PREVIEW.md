@@ -63,9 +63,7 @@ The design and tests use synthetic data by default. Do not send passwords, payme
 
 ## Commercial and availability status
 
-**Pilot review only — not currently open for booking.** NEXORA has prepared this scope and fictional sample, but has not yet validated a paying-customer engagement, public booking channel or live integration.
-
-Price, currency, schedule, revision count, payment terms and support window are agreed in a written proposal only after discovery. No price or delivery commitment is implied by this preview.
+**Initial pilot discussions are open; paid booking requires written acceptance.** The introductory fixed fee is US$149 for the first two paid pilot engagements, covering only the scope described above. The target schedule is 5–7 business days after complete inputs, with one consolidated revision round. Payment method and transfer fees must be confirmed in writing before acceptance. No work begins before written acceptance and confirmed initial payment.
 
 ## Evidence and limitations
 
