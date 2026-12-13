@@ -29,7 +29,7 @@ The client can identify the intake trigger, owner, status, next action, human ap
 Live CRM/email/WhatsApp/social integrations; message sending; customer-data import; software subscriptions; legal compliance certification; guaranteed response times, sales or revenue; ongoing monitoring/support; product or payment handling.
 
 **Commercial status**
-This is a pilot-ready scope definition, not an active booking. Price, schedule, revisions, payment terms and support window must be confirmed in a written proposal after discovery. No service commitment exists until both parties approve the proposal.
+Initial pilot discussions are open. The introductory fixed fee is US$149 for the first two paid pilot engagements, subject to written proposal acceptance and a mutually confirmed payment method. Target delivery is 5–7 business days after complete inputs, including one consolidated revision round. No service commitment exists until both parties approve the proposal and the initial payment is confirmed.
 
 **Data boundary**
 Use synthetic data for design and testing. Do not send passwords, payment-card data or sensitive customer information. Real customer data or integrations require separate written approval, a secure tool decision, access controls, retention/deletion rules and client-specific testing.
