@@ -17,7 +17,7 @@ The site is **not** a live automation platform, transactional store or proven cl
 
 ### Remaining issues / risks
 1. **High — international payment route unverified.** The proposal's 50/50 payment terms are conditional; no Bangladesh-based cross-border payment method, settlement path, fees or client usability has yet been verified. Do not accept a paid booking or promise a start date until this is resolved.
-2. **High — scope presentation is not perfectly aligned.** The proposal includes a 30-minute remote walkthrough; the client preview and service one-pager do not state it consistently. Make the same deliverable list appear in every sales document before sending a proposal.
+2. **Resolved in this audit — scope presentation.** Added the intake-channel map, synthetic QA record and one 30-minute remote walkthrough consistently to the website service list, client preview and service one-pager to match the proposal.
 3. **High — founder email is a personal address.** The public contact page clearly labels it as the founder's email. It is not a dedicated business mailbox or proof of a legal company identity. The About page correctly says legal entity, registration, address and team details are unverified.
 4. **Medium — public contact is mailto only.** It opens the visitor's own email application; there is no web form, CRM, lead tracking or delivery confirmation. A visitor with no configured email app may not be able to use it conveniently.
 5. **Medium — no live delivery capability.** The service is workflow documentation only. No CRM, Make.com, email, WhatsApp or social messaging integration is connected. The browser tools are local rule-based prototypes, not AI agents and do not send/store information.
