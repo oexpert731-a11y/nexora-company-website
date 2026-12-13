@@ -204,3 +204,17 @@ body{font-size:16px}
 .plain-steps p{margin:0;color:#d0c8bc;line-height:1.65;font-size:14px}
 .plain-outcome{max-width:850px;padding:17px 20px;margin:0 0 22px;border-left:4px solid var(--orange);background:#242019;color:#e9e1d6;line-height:1.7}
 @media(max-width:700px){.plain-steps{grid-template-columns:1fr}.plain-steps article{padding:19px}}
+
+
+/* V1.15 — focus indicator contrast correction.
+   Dark inner outline contrasts with filled buttons; orange outer ring contrasts
+   with the surrounding dark surface. Light store inputs use a dark outline. */
+.btn:not(.ghost):focus-visible,
+.btn.light:focus-visible{
+  outline:3px solid #17120e;
+  outline-offset:2px;
+  box-shadow:0 0 0 5px var(--orange);
+}
+.store-toolbar input:focus-visible{
+  outline-color:#8b431f;
+}
