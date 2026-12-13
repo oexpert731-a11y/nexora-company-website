@@ -22,7 +22,7 @@ For one workflow and up to two intake channels:
 4. **Three or four editable message templates** — acknowledgement and follow-up drafts for human review.
 5. **Exception and human-review matrix** — urgent, sensitive, incomplete and duplicate cases.
 6. **Synthetic test cases and QA record** — expected outcomes using fictional data.
-7. **Handover checklist** — roles, assumptions, unresolved decisions and acceptance checks.
+7. **Handover and walkthrough** — checklist, roles, assumptions, unresolved decisions, acceptance checks and one 30-minute remote walkthrough.
 
 ## Delivery process
 
