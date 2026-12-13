@@ -262,3 +262,7 @@ body{font-size:16px}
   .orbit-tag{font-size:12px;padding:8px 10px}
   .panel-top,.panel-bottom{font-size:12px}
 }
+
+/* V1.17 — minimum readable size for remaining utility labels. */
+.menu-btn{font-size:20px}
+.product-facts dt{font-size:12px}
