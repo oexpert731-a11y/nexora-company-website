@@ -1,0 +1,15 @@
+﻿field_name,purpose,example_value,required_or_optional,handling_note
+lead_id,Unique internal reference,LEAD-0001,Required,Use a generated ID; do not use sensitive identifiers.
+received_at,When the enquiry arrived,2026-12-12 10:30,Required,Store timezone consistently.
+source,Where the enquiry came from,Website form,Required,Use a short approved list of sources.
+customer_name,Name supplied by the person,Alex Example,Optional,Collect only what is needed.
+email,Reply address supplied by the person,alex@example.test,Optional,Restrict access; do not expose in public reports.
+phone,Phone number supplied by the person,+1 555 010 0100,Optional,Use only when contact by phone is appropriate and consented.
+service_requested,What they asked about,Consultation,Required,Use a controlled list where practical.
+contact_permission,Whether follow-up is permitted,Yes - email,Required,Record the actual consent basis and channel.
+lead_status,Current stage,New,Required,"Suggested: New, Assigned, Contacted, Waiting, Qualified, Closed."
+assigned_owner,Person responsible,Team inbox,Required,A named owner prevents unassigned enquiries.
+next_action_due,Next agreed action date/time,2026-12-13 10:30,Optional,Set only when a follow-up is appropriate.
+last_contact_at,Most recent contact timestamp,2026-12-12 11:00,Optional,Keep an auditable activity history.
+outcome,Final result,Appointment requested,Optional,Use neutral factual notes.
+internal_notes,Operational context only,Asked for weekday availability,Optional,Never store passwords payment data or unnecessary sensitive details.
