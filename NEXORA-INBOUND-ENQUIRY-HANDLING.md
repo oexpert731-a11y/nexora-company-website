@@ -10,7 +10,7 @@
 2. Do not request passwords, payment details, customer lists, sensitive records or access credentials during discovery.
 3. Use approximate counts and synthetic examples wherever possible.
 4. Do not promise live integrations, automation, sales growth, response-time improvements or guaranteed outcomes.
-5. Do not quote a price, delivery date, revision count or support commitment until the scope is understood and approved in writing.
+5. The public introductory pilot fee is US$149 for the first two paid engagements. Confirm that the requested work fits the published scope; confirm any client-specific changes, delivery date and payment route in writing before acceptance. Do not invent extra fees or promise a start date.
 6. Do not begin billable work until the customer has accepted the written scope and payment terms.
 
 ## 2. Lead status
@@ -46,7 +46,7 @@ To check whether the scope is suitable, could you briefly share:
 
 Please do not send customer personal data, passwords, payment details or confidential records. Approximate figures and fictional examples are enough at this stage.
 
-After reviewing your answers, we can confirm whether the starter scope fits and, if it does, prepare a written scope for your review. No work, price or delivery commitment is confirmed by this initial conversation.
+After reviewing your answers, we can confirm whether the starter scope fits and, if it does, prepare a written proposal. The published US$149 introductory fee applies only to the defined pilot scope; any variation requires a separate written quote. No work or delivery date is committed by this initial conversation.
 
 Kind regards,  
 NEXORA
