@@ -13,7 +13,8 @@ Small service businesses that receive enquiries through one or two channels and 
 3. Lead-field dictionary in CSV.
 4. Three or four editable acknowledgement/follow-up templates.
 5. Exception matrix for urgent, sensitive, incomplete and duplicate enquiries.
-6. Synthetic test cases and a handover checklist.
+6. Synthetic test cases and a QA record.
+7. Handover checklist and one 30-minute remote walkthrough.
 
 **How delivery works**
 1. Discovery: confirm current process, channels, roles and business rules.
