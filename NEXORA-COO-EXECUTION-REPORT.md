@@ -53,3 +53,48 @@ The site is **not** a live automation platform, transactional store or proven cl
 
 ## Operating boundary
 No money was spent, no account was changed, no client was contacted and no proposal was sent as part of this audit.
+
+
+---
+
+## COO operating update — 2026-12-15
+
+### Current commercial decision
+- **Primary revenue focus:** the documentation-only Lead Response Workflow Blueprint for small service businesses. The approved introductory price remains US$149 for the first two paid pilots, subject to written scope acceptance and a mutually usable payment route.
+- **Secondary channel:** the SmartLife Bangladesh affiliate catalogue. Keep it live and transparent, but do not treat clicks, catalogue listings or the referral offer as revenue. Commission is zero until a qualifying, delivered purchase is recorded by the affiliate programme.
+- **No new service lines, paid advertising, inventory purchase or paid software** until NEXORA receives its first revenue and validates delivery capacity.
+
+### 2026-12-15 website corrections verified
+- Contact page now displays `oexpert731@gmail.com`; live page fetch confirmed the correct address.
+- About page founder name corrected to `MD. Bappy Khan`; live page fetch confirmed the corrected name.
+- Contact page canonical URL, Open Graph and Twitter metadata added; live metadata fetch confirmed the canonical and social fields.
+- Store source now contains 13 product cards with 13 image elements and official SmartLife-hosted image URLs. This verifies the page markup, **not** that every image successfully renders in a real browser.
+- Homepage navigation label cleanup is committed separately: the header CTA reads “Contact NEXORA”; footer links now route “Smart Living Store” to the actual store page.
+
+### Payment route decision — research only, no account action
+- Bangladesh is not listed among Stripe's currently supported merchant countries; do not plan a Stripe checkout for a Bangladesh-based business. Source: https://stripe.com/global
+- Payoneer publicly documents international client payment requests/local receiving details and local bank withdrawals, and Payoneer documents a Bangladesh bKash withdrawal partnership. These are **candidate routes only**; account eligibility, business-use terms, actual fees, limits and withdrawal capability must be checked in the user's own account before offering payment instructions. Sources: https://www.payoneer.com/get-paid-by-clients/ and https://www.payoneer.com/resources/business/weve-partnered-with-bkash-to-streamline-bangladeshi-cross-border-payments/
+- Bangladesh Bank's 2026 foreign-exchange circular describes receipt of service-export proceeds by freelancers through authorised dealer banks, subject to evidence and bank verification. Ask the receiving bank for the exact documentation and correct account treatment before accepting payment. Source: https://www.bb.org.bd/mediaroom/circulars/fepd/jul302026fepd-126e.pdf
+- No Payoneer account was created or changed, no bank instruction was sent, and no payment method is yet approved for client use.
+
+### Current hard blockers
+1. Cross-border payment route is not yet proven end-to-end for this founder and client type.
+2. Google Search Console access is not connected; indexation and search performance remain unverified.
+3. Live visual/keyboard/screen-reader QA and actual image rendering checks are incomplete.
+4. No paying customer, confirmed order, traffic result or affiliate commission is verified.
+
+### COO execution rules from this date
+- Do not send outreach, proposals or client follow-ups without Founder approval.
+- Do not spend money, create/change accounts, or subscribe to tools.
+- Keep the US$149 service scope fixed; do not promise live automation or business outcomes.
+- Track separate stages: enquiry received → qualified → proposal accepted → payment received → delivery accepted. An enquiry is not a sale.
+- Track affiliate stages separately: referral click → recorded referral → paid order → delivered/installed order → commission confirmed → payout received.
+- Do not publish performance claims until evidence exists.
+
+### Next operating gates
+1. Verify an eligible receiving route and all fees/limits using the user's existing account or bank, without sharing credentials in chat.
+2. Complete browser-level QA of the 13 store images and mobile/keyboard behaviour.
+3. Connect Search Console and submit/check the sitemap; report indexing only from Search Console evidence.
+4. Once the payment route is proven, request Founder approval for the first tightly targeted client outreach batch.
+
+**Status:** website corrections partially live-verified; operating model decided; payment, analytics and customer acquisition remain open gates. No revenue is claimed.
