@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Use the free NEXORA Monthly Budget Planner to total income, track spending and estimate monthly savings.">
+<meta name="description" content="Use the free NEXORA Monthly Budget Planner to total monthly income, compare spending and calculate the remaining balance.">
 <title>Monthly Budget Planner — NEXORA</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 <style>
@@ -24,7 +24,7 @@
 <header class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">N</span>NEXORA</a><nav class="navlinks" aria-label="Primary navigation"><a href="index.html">Home</a><a href="automation.html">AI Automation</a><a href="services.html">Services</a><a class="active" href="tools.html" aria-current="page">Tools</a><a href="store.html">Smart Living</a><a href="about.html">About</a><a href="insights.html">Insights</a></nav><div class="nav-actions"><a class="btn ghost" href="contact.html">Contact NEXORA</a><button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Open navigation menu" aria-controls="mobile-nav" aria-expanded="false">☰</button></div></header>
 <nav id="mobile-nav" class="mobile-nav wrap" hidden aria-label="Mobile navigation"><a href="index.html">Home</a><a href="automation.html">AI Automation</a><a href="tools.html" aria-current="page">Tools</a><a href="services.html">Services</a><a href="store.html">Smart Living</a><a href="about.html">About</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a></nav>
 <main id="main-content">
-<section class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / TOOLS / MONTHLY BUDGET PLANNER</div><div class="eyebrow">Free personal finance utility</div><h1>Know where your money goes.</h1><p>Enter your monthly income and expenses to calculate your spending total, remaining balance and savings rate. You can change the currency and edit every amount.</p></div></section>
+<section class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / TOOLS / MONTHLY BUDGET PLANNER</div><div class="eyebrow">Free personal finance utility</div><h1>Know where your money goes.</h1><p>Enter your monthly income and expenses to calculate your spending total, remaining balance and the percentage of income left after entered expenses. This is not the same as money saved. You can change the currency and edit every amount.</p></div></section>
 <section class="section"><div class="wrap"><div class="budget-panel">
 <div class="budget-grid">
 <div class="budget-field"><label for="income">Monthly take-home income</label><input id="income" type="number" min="0" max="100000000000" step="0.01" inputmode="decimal" placeholder="e.g. 50000"></div>
@@ -33,19 +33,19 @@
 <h2 style="margin:26px 0 6px">Monthly expenses</h2><p style="color:#c9c1b5;margin-top:0">Enter your actual monthly spending. Leave unused categories at zero.</p>
 <table class="budget-table"><thead><tr><th scope="col">Category</th><th scope="col">Amount</th></tr></thead><tbody id="expense-rows">
 <tr><td><label for="exp-housing">Housing</label></td><td><input id="exp-housing" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
-<tr><td><label for="exp-food">Food & groceries</label></td><td><input id="exp-food" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-transport">Transport</label></td><td><input id="exp-transport" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-utilities">Utilities & bills</label></td><td><input id="exp-utilities" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-health">Health</label></td><td><input id="exp-health" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-education">Education</label></td><td><input id="exp-education" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-debt">Debt payments</label></td><td><input id="exp-debt" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
-<tr><td><label for="exp-other">Other</label></td><td><input id="exp-other" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-food">Food & groceries</label></td><td><input id="exp-food" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-transport">Transport</label></td><td><input id="exp-transport" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-utilities">Utilities & bills</label></td><td><input id="exp-utilities" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-health">Health</label></td><td><input id="exp-health" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-education">Education</label></td><td><input id="exp-education" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-debt">Debt payments</label></td><td><input id="exp-debt" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
+<tr><td><label for="exp-other">Other</label></td><td><input id="exp-other" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td></tr>
 </tbody></table>
 <div class="budget-actions"><button class="btn" id="calculate" type="button">Calculate my budget</button><button class="btn ghost" id="reset" type="button">Reset amounts</button></div>
 <div class="budget-results" aria-live="polite" aria-atomic="true">
 <div class="budget-result"><span>Total monthly expenses</span><strong id="total-expenses">৳0.00</strong></div>
 <div class="budget-result"><span>Money remaining</span><strong id="remaining">৳0.00</strong></div>
-<div class="budget-result"><span>Savings rate</span><strong id="savings-rate">0%</strong></div>
+<div class="budget-result"><span>Remaining income rate</span><strong id="savings-rate">0%</strong></div>
 </div>
 <p id="budget-status" class="notice" role="status" aria-live="polite">Enter your income and expenses, then calculate your budget.</p>
 <div class="budget-note"><strong>Privacy:</strong> Calculations run in this browser. This tool does not send or save your financial entries. It is an educational budgeting aid, not personalised financial, tax or investment advice.</div>
@@ -60,17 +60,17 @@ const totalEl=document.getElementById('total-expenses'), remainEl=document.getEl
 const fmt=(n)=>new Intl.NumberFormat(undefined,{style:'currency',currency:currency.value,maximumFractionDigits:2}).format(n);
 function calculate(){
  const inc=Number(income.value);
- if(income.value===''||!Number.isFinite(inc)||inc<0){status.textContent='Please enter a valid monthly income of zero or more.';income.focus();return;}
+ if(income.value===''||!Number.isFinite(inc)||inc<0||inc>100000000000){status.textContent='Enter income from 0 up to 100,000,000,000. Check the amount and try again.';income.focus();return;}
  let total=0,valid=true;
- rows.querySelectorAll('.expense-amount').forEach(input=>{const n=Number(input.value);if(input.value===''||!Number.isFinite(n)||n<0){valid=false;}else total+=n;});
- if(!valid){status.textContent='Please check each expense amount. Use zero for categories with no spending.';return;}
+ rows.querySelectorAll('.expense-amount').forEach(input=>{const n=Number(input.value);if(input.value===''||!Number.isFinite(n)||n<0||n>100000000000){valid=false;}else total+=n;});
+ if(!valid){status.textContent='Check each expense: enter a number from 0 to 100,000,000,000. Use zero for categories with no spending.';return;}
  const remaining=inc-total,rate=inc>0?(remaining/inc)*100:0;
  totalEl.textContent=fmt(total);remainEl.textContent=fmt(remaining);rateEl.textContent=inc>0?rate.toFixed(1)+'%':'—';
  remainEl.style.color=remaining<0?'#ffb17f':'#d5e2c8';
- status.textContent=remaining<0?'Your expenses are higher than your income by '+fmt(Math.abs(remaining))+'. Review the amounts above.':'Calculation complete. This is the amount left after the expenses entered.';
+ status.textContent=remaining<0?'Your expenses are higher than your income by '+fmt(Math.abs(remaining))+'. Review the amounts above.':'Calculation complete. The remaining income rate is the share of income not covered by the expenses entered; it is not a savings rate.';
 }
 document.getElementById('calculate').addEventListener('click',calculate);
-document.getElementById('reset').addEventListener('click',()=>{income.value='';rows.querySelectorAll('.expense-amount').forEach(x=>x.value='0');totalEl.textContent=fmt(0);remainEl.textContent=fmt(0);rateEl.textContent='0%';remainEl.style.color='';status.textContent='Amounts reset. Enter your figures to calculate again.';income.focus();});
+document.getElementById('reset').addEventListener('click',()=>{income.value='';rows.querySelectorAll('.expense-amount').forEach(x=>x.value='0');totalEl.textContent=fmt(0);remainEl.textContent=fmt(0);rateEl.textContent='—';remainEl.style.color='';status.textContent='Amounts reset. Enter your figures to calculate again.';income.focus();});
 currency.addEventListener('change',()=>{totalEl.textContent=fmt(0);remainEl.textContent=fmt(0);status.textContent='Currency display changed. Recalculate to update the results.';});
 })();
 </script>
