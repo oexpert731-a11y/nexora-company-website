@@ -1,78 +1,123 @@
-/* NEXORA Business Tools — browser-only utilities. No external requests or storage. */
+/* NEXORA Business Tools — local browser utilities. No external requests or storage. */
 (function(){
+  "use strict";
   const $ = id => document.getElementById(id);
-  const val = id => ($(id)?.value || "").trim();
-  const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n)||0);
+  const val = id => ($(id)?.value ?? "").trim();
+  const num = id => Number(val(id));
+  const currency = id => val(id) || "USD";
+  const money = (n, code) => new Intl.NumberFormat("en-US",{style:"currency",currency:code,maximumFractionDigits:2}).format(Number(n)||0);
   function copyText(text,status){
     if(!text){if(status)status.textContent="Nothing to copy yet.";return;}
-    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{if(status)status.textContent="Copied. Ready to paste.";}).catch(()=>fallbackCopy(text,status));}
-    else fallbackCopy(text,status);
+    const fallback=()=>{
+      const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
+      let ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}t.remove();
+      if(status)status.textContent=ok?"Copied. Ready to paste.":"Copy was blocked. Please select the result and copy it manually.";
+    };
+    if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>{if(status)status.textContent="Copied. Ready to paste.";}).catch(fallback);}
+    else fallback();
   }
-  function fallbackCopy(text,status){
-    const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
-    try{document.execCommand("copy");if(status)status.textContent="Copied. Ready to paste.";}catch(e){if(status)status.textContent="Select and copy the text manually.";}t.remove();
+  function valid(form,status){
+    if(!form.checkValidity()){form.reportValidity();if(status)status.textContent="Please correct the highlighted fields before calculating.";return false;}
+    return true;
   }
+  function clearOutput(ids,buttonId,statusId,message){
+    ids.forEach(id=>{if($(id))$(id).value="";});
+    if(buttonId&&$(buttonId))$(buttonId).disabled=true;
+    if(statusId&&$(statusId))$(statusId).textContent=message;
+  }
+
   const quote=$("nexora-quote-form");
   if(quote){
     const calc=()=>{
-      const qty=Math.max(1,Math.min(10000,Number(val("quote-qty"))||1));
-      const rate=Math.max(0,Number(val("quote-rate"))||0);
-      const discount=Math.max(0,Math.min(100,Number(val("quote-discount"))||0));
-      const tax=Math.max(0,Math.min(100,Number(val("quote-tax"))||0));
-      const subtotal=qty*rate, discountValue=subtotal*discount/100, taxable=subtotal-discountValue, taxValue=taxable*tax/100, total=taxable+taxValue;
-      $("quote-result").textContent="Subtotal: "+money(subtotal)+"\nDiscount ("+discount+"%): −"+money(discountValue)+"\nTax ("+tax+"%): "+money(taxValue)+"\nTOTAL: "+money(total);
+      const status=$("quote-status");
+      if(!valid(quote,status))return;
+      const qty=num("quote-qty"),rate=num("quote-rate"),discount=num("quote-discount"),tax=num("quote-tax"),code=currency("quote-currency");
+      const subtotal=qty*rate,discountValue=subtotal*discount/100,taxable=subtotal-discountValue,taxValue=taxable*tax/100,total=taxable+taxValue;
+      $("quote-result").value="Subtotal: "+money(subtotal,code)+"\nDiscount ("+discount+"%): −"+money(discountValue,code)+"\nTaxable amount: "+money(taxable,code)+"\nTax ("+tax+"%): "+money(taxValue,code)+"\nTOTAL ESTIMATE: "+money(total,code);
       $("quote-copy").disabled=false;
-      $("quote-copy").dataset.text="Quotation estimate — "+(val("quote-client")||"Client")+
-        "\nService: "+(val("quote-service")||"Service")+
-        "\nQuantity: "+qty+" × "+money(rate)+"\n"+$("quote-result").textContent+
-        "\n\nPrepared as an estimate. Final scope, tax treatment and terms to be confirmed.";
+      $("quote-copy").dataset.text="QUOTATION ESTIMATE\nClient: "+(val("quote-client")||"Not specified")+"\nService / item: "+(val("quote-service")||"Not specified")+"\nQuantity: "+qty+" × "+money(rate,code)+"\nCurrency: "+code+"\n"+$("quote-result").value+"\n\nThis is an estimate, not an invoice or tax determination. Confirm scope, applicable taxes, payment terms and validity with the client.";
+      if(status)status.textContent="Estimate updated. Confirm the currency, tax rate and commercial terms before sharing.";
     };
-    quote.addEventListener("input",calc);quote.addEventListener("submit",e=>{e.preventDefault();calc();});
+    quote.addEventListener("submit",e=>{e.preventDefault();calc();});
+    quote.addEventListener("input",()=>{$("quote-copy").disabled=true;$("quote-status").textContent="Inputs changed. Recalculate before copying.";});
     $("quote-copy")?.addEventListener("click",()=>copyText($("quote-copy").dataset.text,$("quote-status")));
-    calc();
+    quote.addEventListener("reset",()=>setTimeout(()=>clearOutput(["quote-result"],"quote-copy","quote-status","Form cleared. Enter values and calculate again."),0));
   }
+
   const social=$("nexora-social-form");
   if(social){
     social.addEventListener("submit",e=>{
-      e.preventDefault();
-      const business=val("social-business")||"Our business",offer=val("social-offer")||"our service",audience=val("social-audience")||"local customers",tone=val("social-tone")||"friendly";
-      const goal=val("social-goal")||"invite enquiries";
-      const draft=tone==="professional"
-        ? business+" | "+offer+"\n\nDesigned for "+audience+". We focus on clear information, dependable service and a straightforward customer experience.\n\n"+goal+". Contact us to learn more.\n\n#SmallBusiness #CustomerExperience"
-        : business+" ✨\n\nLooking for "+offer+"? We help "+audience+" make the next step simple.\n\n"+goal+" — send us a message and let’s talk!\n\n#SmallBusiness #LocalBusiness";
-      $("social-result").value=draft;$("social-copy").disabled=false;$("social-status").textContent="Draft prepared. Review claims and details before publishing.";
+      e.preventDefault();if(!valid(social,$("social-status")))return;
+      const business=val("social-business"),offer=val("social-offer"),audience=val("social-audience"),benefit=val("social-benefit"),proof=val("social-proof"),cta=val("social-goal"),tone=val("social-tone"),platform=val("social-platform");
+      const lines=[];
+      if(tone==="professional")lines.push(business+" | "+offer);
+      else lines.push(business+" — "+offer);
+      lines.push("");
+      if(audience)lines.push("For "+audience+", "+offer.toLowerCase()+" may be worth exploring.");
+      else lines.push("Looking for information about "+offer+"?");
+      if(benefit)lines.push(benefit);
+      if(proof)lines.push("More details: "+proof);
+      lines.push("");
+      if(cta)lines.push(cta);
+      else lines.push("Message us to learn more.");
+      if(platform==="facebook")lines.push("","#SmallBusiness #CustomerExperience");
+      if(platform==="instagram")lines.push("","#SmallBusiness #LocalBusiness #CustomerExperience");
+      $("social-result").value=lines.join("\n");
+      $("social-copy").disabled=false;
+      $("social-status").textContent="Draft created from your inputs. No business claims were added unless you supplied them; verify all details before publishing.";
     });
     $("social-copy")?.addEventListener("click",()=>copyText(val("social-result"),$("social-status")));
-    social.addEventListener("reset",()=>setTimeout(()=>{$("social-result").value="";$("social-copy").disabled=true;$("social-status").textContent="No information is sent or saved.";},0));
+    social.addEventListener("input",()=>{$("social-copy").disabled=true;if($("social-result").value)$("social-status").textContent="Inputs changed. Create the draft again before copying.";});
+    social.addEventListener("reset",()=>setTimeout(()=>clearOutput(["social-result"],"social-copy","social-status","Form cleared. No information is sent or saved."),0));
   }
+
   const meeting=$("nexora-meeting-form");
   if(meeting){
     meeting.addEventListener("submit",e=>{
-      e.preventDefault();
+      e.preventDefault();if(!valid(meeting,$("meeting-status")))return;
       const lines=val("meeting-notes").split(/\n+/).map(x=>x.trim()).filter(Boolean);
-      const actions=lines.filter(x=>/^(action|todo|to-do|task)\s*:/i.test(x));
-      const decisions=lines.filter(x=>/^decision\s*:/i.test(x));
-      const blockers=lines.filter(x=>/^(blocker|risk)\s*:/i.test(x));
-      const other=lines.filter(x=>!(/^(action|todo|to-do|task|decision|blocker|risk)\s*:/i.test(x)));
-      $("meeting-result").value=
-        "MEETING SUMMARY\n"+(val("meeting-title")||"Untitled meeting")+
-        "\n\nDECISIONS\n"+(decisions.length?decisions.map(x=>"• "+x.replace(/^decision\s*:/i,"").trim()).join("\n"):"No lines tagged Decision:")+
-        "\n\nACTIONS\n"+(actions.length?actions.map(x=>"☐ "+x.replace(/^(action|todo|to-do|task)\s*:/i,"").trim()).join("\n"):"No lines tagged Action:")+
-        "\n\nBLOCKERS / RISKS\n"+(blockers.length?blockers.map(x=>"• "+x.replace(/^(blocker|risk)\s*:/i,"").trim()).join("\n"):"None tagged.")+
-        (other.length?"\n\nOTHER NOTES\n"+other.map(x=>"• "+x).join("\n"):"");
-      $("meeting-copy").disabled=false;$("meeting-status").textContent="Notes organized using the labels you supplied. No AI interpretation is performed.";
+      const groups={decisions:[],actions:[],blockers:[],risks:[],owners:[],due:[],other:[]};
+      lines.forEach(line=>{
+        const m=line.match(/^(decision|action|todo|to-do|task|blocker|risk|owner|due|note)\s*:\s*(.*)$/i);
+        if(!m){groups.other.push(line);return;}
+        const key=m[1].toLowerCase();
+        if(key==="decision")groups.decisions.push(m[2]);
+        else if(["action","todo","to-do","task"].includes(key))groups.actions.push(m[2]);
+        else if(key==="blocker")groups.blockers.push(m[2]);
+        else if(key==="risk")groups.risks.push(m[2]);
+        else if(key==="owner")groups.owners.push(m[2]);
+        else if(key==="due")groups.due.push(m[2]);
+        else groups.other.push(m[2]);
+      });
+      const section=(title,items,empty)=>title+"\n"+(items.length?items.map(x=>"• "+x).join("\n"):empty);
+      $("meeting-result").value="MEETING RECORD\n"+(val("meeting-title")||"Untitled meeting")+"\n\n"+
+        section("DECISIONS",groups.decisions,"No decision tagged.")+"\n\n"+
+        section("ACTIONS",groups.actions,"No action tagged.")+"\n\n"+
+        section("OWNERS",groups.owners,"No owner tagged.")+"\n\n"+
+        section("DUE DATES",groups.due,"No due date tagged.")+"\n\n"+
+        section("BLOCKERS",groups.blockers,"No blocker tagged.")+"\n\n"+
+        section("RISKS",groups.risks,"No risk tagged.")+
+        (groups.other.length?"\n\nOTHER NOTES\n"+groups.other.map(x=>"• "+x).join("\n"):"");
+      $("meeting-copy").disabled=false;
+      $("meeting-status").textContent="Notes grouped by the labels you entered. The tool does not infer missing owners, dates or decisions.";
     });
     $("meeting-copy")?.addEventListener("click",()=>copyText(val("meeting-result"),$("meeting-status")));
-    meeting.addEventListener("reset",()=>setTimeout(()=>{$("meeting-result").value="";$("meeting-copy").disabled=true;$("meeting-status").textContent="No information is sent or saved.";},0));
+    meeting.addEventListener("input",()=>{$("meeting-copy").disabled=true;if($("meeting-result").value)$("meeting-status").textContent="Notes changed. Organize them again before copying.";});
+    meeting.addEventListener("reset",()=>setTimeout(()=>clearOutput(["meeting-result"],"meeting-copy","meeting-status","Form cleared. No information is sent or saved."),0));
   }
+
   const roi=$("nexora-roi-form");
   if(roi){
     const calc=()=>{
-      const tasks=Math.max(0,Number(val("roi-tasks"))||0),mins=Math.max(0,Number(val("roi-minutes"))||0),days=Math.max(0,Number(val("roi-days"))||0),rate=Math.max(0,Number(val("roi-rate"))||0),save=Math.max(0,Math.min(100,Number(val("roi-save"))||0));
-      const hours=tasks*mins/60*days*save/100, value=hours*rate;
-      $("roi-result").textContent="Estimated time saved: "+hours.toFixed(1)+" hours / month\nEstimated labour value: "+money(value)+" / month\n\nCalculation: "+tasks+" tasks/day × "+mins+" min × "+days+" days × "+save+"% potential reduction.";
-      $("roi-status").textContent="Planning estimate only. Actual savings depend on workflow design, adoption and measured results.";
+      if(!valid(roi,$("roi-status")))return;
+      const tasks=num("roi-tasks"),mins=num("roi-minutes"),days=num("roi-days"),save=num("roi-save"),rate=num("roi-rate"),code=currency("roi-currency");
+      const baseline=tasks*mins/60*days,hours=baseline*save/100,value=hours*rate;
+      $("roi-result").value="Current manual workload: "+baseline.toFixed(1)+" hours / month\nPotential time released: "+hours.toFixed(1)+" hours / month\nIllustrative labour value: "+money(value,code)+" / month\n\nAssumed reduction: "+save+"%\nCalculation: "+tasks+" tasks/day × "+mins+" minutes × "+days+" working days × "+save+"%.";
+      $("roi-status").textContent="Scenario estimate only—not guaranteed cash savings. Validate task volumes, time per task, achievable reduction and actual labour cost with measured data.";
     };
-    roi.addEventListener("input",calc);roi.addEventListener("submit",e=>{e.preventDefault();calc();});calc();
+    roi.addEventListener("submit",e=>{e.preventDefault();calc();});
+    roi.addEventListener("input",()=>{$("roi-status").textContent="Inputs changed. Update the estimate to recalculate.";});
+    roi.addEventListener("reset",()=>setTimeout(()=>{$("roi-result").value="";$("roi-status").textContent="Form cleared. Enter assumptions and update the estimate.";},0));
+    calc();
   }
 })();
