@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use the free NEXORA Monthly Budget Planner to total income, track spending and estimate monthly savings.">
+<title>Monthly Budget Planner — NEXORA</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<style>
+.budget-panel{max-width:900px;margin:auto;padding:clamp(20px,4vw,34px);border:1px solid #6b4932;border-radius:12px;background:linear-gradient(145deg,#242019,#171613)}
+.budget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.budget-field{display:grid;gap:7px}.budget-field label{font-weight:700;font-size:14px}
+.budget-field input,.budget-field select{width:100%;min-height:48px;padding:12px;border-radius:5px;border:1px solid #51483e;background:#1b1a16;color:#f3efe6;font:inherit}
+.budget-table{width:100%;border-collapse:collapse;margin:22px 0;color:#f3efe6}.budget-table th,.budget-table td{padding:10px 8px;border-bottom:1px solid #51483e;text-align:left}.budget-table input{width:100%;min-width:90px;min-height:44px;padding:9px;border:1px solid #51483e;border-radius:5px;background:#1b1a16;color:#fff;font:inherit}.budget-table th{font-size:13px;color:#ffb17f}
+.budget-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.budget-result{padding:17px;border:1px solid #5b4635;border-radius:8px;background:#211e19}.budget-result span{display:block;color:#c9c1b5;font-size:13px}.budget-result strong{display:block;margin-top:5px;font-size:clamp(19px,3vw,26px);overflow-wrap:anywhere}
+.budget-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.budget-note{margin-top:20px;padding:14px 16px;border-left:4px solid #e97836;background:#211e19;color:#d0c8bc;font-size:14px}
+.remove-expense{min-height:40px;border:1px solid #80634d;border-radius:5px;background:transparent;color:#f3efe6;padding:7px 10px;cursor:pointer}
+@media(max-width:650px){.budget-grid,.budget-results{grid-template-columns:1fr}.budget-table{font-size:13px}.budget-table th,.budget-table td{padding:8px 4px}.budget-table input{min-width:72px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="announcement">A practical tool for clearer monthly money decisions. — NEXORA</div>
+<header class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">N</span>NEXORA</a><nav class="navlinks" aria-label="Primary navigation"><a href="index.html">Home</a><a href="automation.html">AI Automation</a><a href="services.html">Services</a><a class="active" href="tools.html" aria-current="page">Tools</a><a href="store.html">Smart Living</a><a href="about.html">About</a><a href="insights.html">Insights</a></nav><div class="nav-actions"><a class="btn ghost" href="contact.html">Contact NEXORA</a><button class="menu-btn" type="button" onclick="toggleMenu()" aria-label="Open navigation menu" aria-controls="mobile-nav" aria-expanded="false">☰</button></div></header>
+<nav id="mobile-nav" class="mobile-nav wrap" hidden aria-label="Mobile navigation"><a href="index.html">Home</a><a href="automation.html">AI Automation</a><a href="tools.html" aria-current="page">Tools</a><a href="services.html">Services</a><a href="store.html">Smart Living</a><a href="about.html">About</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a></nav>
+<main id="main-content">
+<section class="page-hero"><div class="wrap"><div class="breadcrumbs">HOME / TOOLS / MONTHLY BUDGET PLANNER</div><div class="eyebrow">Free personal finance utility</div><h1>Know where your money goes.</h1><p>Enter your monthly income and expenses to calculate your spending total, remaining balance and savings rate. You can change the currency and edit every amount.</p></div></section>
+<section class="section"><div class="wrap"><div class="budget-panel">
+<div class="budget-grid">
+<div class="budget-field"><label for="income">Monthly take-home income</label><input id="income" type="number" min="0" max="100000000000" step="0.01" inputmode="decimal" placeholder="e.g. 50000"></div>
+<div class="budget-field"><label for="currency">Currency</label><select id="currency"><option value="BDT">BDT — Bangladeshi Taka</option><option value="USD">USD — US Dollar</option><option value="GBP">GBP — Pound Sterling</option><option value="EUR">EUR — Euro</option><option value="INR">INR — Indian Rupee</option></select></div>
+</div>
+<h2 style="margin:26px 0 6px">Monthly expenses</h2><p style="color:#c9c1b5;margin-top:0">Enter your actual monthly spending. Leave unused categories at zero.</p>
+<table class="budget-table"><thead><tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col"><span class="escape">Action</span></th></tr></thead><tbody id="expense-rows">
+<tr><td><label for="exp-housing">Housing</label></td><td><input id="exp-housing" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-food">Food & groceries</label></td><td><input id="exp-food" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-transport">Transport</label></td><td><input id="exp-transport" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-utilities">Utilities & bills</label></td><td><input id="exp-utilities" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-health">Health</label></td><td><input id="exp-health" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-education">Education</label></td><td><input id="exp-education" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-debt">Debt payments</label></td><td><input id="exp-debt" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+<tr><td><label for="exp-other">Other</label></td><td><input id="exp-other" class="expense-amount" type="number" min="0" max="100000000000" step="0.01" value="0" inputmode="decimal"></td><td>—</td></tr>
+</tbody></table>
+<div class="budget-actions"><button class="btn" id="calculate" type="button">Calculate my budget</button><button class="btn ghost" id="reset" type="button">Reset amounts</button></div>
+<div class="budget-results" aria-live="polite" aria-atomic="true">
+<div class="budget-result"><span>Total monthly expenses</span><strong id="total-expenses">৳0.00</strong></div>
+<div class="budget-result"><span>Money remaining</span><strong id="remaining">৳0.00</strong></div>
+<div class="budget-result"><span>Savings rate</span><strong id="savings-rate">0%</strong></div>
+</div>
+<p id="budget-status" class="notice" role="status" aria-live="polite">Enter your income and expenses, then calculate your budget.</p>
+<div class="budget-note"><strong>Privacy:</strong> Calculations run in this browser. This tool does not send or save your financial entries. It is an educational budgeting aid, not personalised financial, tax or investment advice.</div>
+</div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">N</span>NEXORA</a><p>Practical tools for clearer everyday decisions.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="tools.html">Tools</a><a href="services.html">Services</a><a href="insights.html">Insights</a></div></div><div><h4>Company</h4><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></div><div class="copyright">© <span data-current-year>2026</span> NEXORA. All rights reserved.</div></div></footer>
+<script src="app.js"></script>
+<script>
+(function(){
+const income=document.getElementById('income'), currency=document.getElementById('currency'), rows=document.getElementById('expense-rows');
+const totalEl=document.getElementById('total-expenses'), remainEl=document.getElementById('remaining'), rateEl=document.getElementById('savings-rate'), status=document.getElementById('budget-status');
+const fmt=(n)=>new Intl.NumberFormat(undefined,{style:'currency',currency:currency.value,maximumFractionDigits:2}).format(n);
+function calculate(){
+ const inc=Number(income.value);
+ if(income.value===''||!Number.isFinite(inc)||inc<0){status.textContent='Please enter a valid monthly income of zero or more.';income.focus();return;}
+ let total=0,valid=true;
+ rows.querySelectorAll('.expense-amount').forEach(input=>{const n=Number(input.value);if(input.value===''||!Number.isFinite(n)||n<0){valid=false;}else total+=n;});
+ if(!valid){status.textContent='Please check each expense amount. Use zero for categories with no spending.';return;}
+ const remaining=inc-total,rate=inc>0?(remaining/inc)*100:0;
+ totalEl.textContent=fmt(total);remainEl.textContent=fmt(remaining);rateEl.textContent=inc>0?rate.toFixed(1)+'%':'—';
+ remainEl.style.color=remaining<0?'#ffb17f':'#d5e2c8';
+ status.textContent=remaining<0?'Your expenses are higher than your income by '+fmt(Math.abs(remaining))+'. Review the amounts above.':'Calculation complete. This is the amount left after the expenses entered.';
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{income.value='';rows.querySelectorAll('.expense-amount').forEach(x=>x.value='0');totalEl.textContent=fmt(0);remainEl.textContent=fmt(0);rateEl.textContent='0%';remainEl.style.color='';status.textContent='Amounts reset. Enter your figures to calculate again.';income.focus();});
+currency.addEventListener('change',()=>{totalEl.textContent=fmt(0);remainEl.textContent=fmt(0);status.textContent='Currency display changed. Recalculate to update the results.';});
+})();
+</script>
+</body></html>
