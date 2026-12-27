@@ -284,3 +284,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .mobile-nav:not([hidden]){display:flex}
 }
 @media(min-width:1101px){.mobile-nav{display:none!important}}
+
+
+/* V1.20 — right-side slide-in navigation drawer */
+.menu-backdrop{position:fixed;inset:0;z-index:998;border:0;background:rgba(0,0,0,.66);padding:0;cursor:pointer}
+.mobile-nav:not([hidden]){position:fixed;z-index:999;top:0;right:0;bottom:0;width:clamp(300px,50vw,440px);height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:5px;padding:86px 26px 30px;background:#171411;border-left:1px solid #68472f;box-shadow:-18px 0 55px rgba(0,0,0,.38);border-radius:0;animation:nexoraDrawerIn .22s ease-out}
+.mobile-nav:not([hidden]) a{display:flex;align-items:center;min-height:52px;padding:12px 15px;border:0;border-bottom:1px solid rgba(243,239,230,.13);border-radius:3px;color:#f3efe6;font-size:16px;font-weight:650;text-decoration:none}
+.mobile-nav:not([hidden]) a:hover,.mobile-nav:not([hidden]) a[aria-current="page"]{background:#2a211a;color:#ffad72;border-left:3px solid var(--orange)}
+.mobile-nav .drawer-close{position:absolute;top:18px;right:20px;width:46px;height:46px;min-height:46px;border:1px solid #725139;border-radius:6px;background:#211b16;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+body.menu-open{overflow:hidden}
+@keyframes nexoraDrawerIn{from{transform:translateX(28px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@media(max-width:600px){.mobile-nav:not([hidden]){width: min(84vw,390px);padding:82px 20px 26px}}
+@media(prefers-reduced-motion:reduce){.mobile-nav:not([hidden]){animation:none}}
